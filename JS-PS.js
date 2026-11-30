@@ -315,4 +315,62 @@ else if (year % 4 === 0) {
 } 
 else {
     console.log("Not a Leap Year");
+}   
+
+//////////////////////////////////////////////////////////
+
+function mergeSort(arr) {
+    // Base case
+    if (arr.length <= 1) {
+        return arr;
+    }
+
+    // Find middle index
+    let mid = Math.floor(arr.length / 2);
+
+    // Divide the array into two halves
+    let left = arr.slice(0, mid);
+    let right = arr.slice(mid);
+
+    // Recursively sort both halves
+    left = mergeSort(left);
+    right = mergeSort(right);
+
+    // Merge both sorted arrays
+    return merge(left, right);
 }
+
+function merge(left, right) {
+    let result = [];
+    let i = 0;
+    let j = 0;
+
+    // Compare elements from both arrays
+    while (i < left.length && j < right.length) {
+        if (left[i] < right[j]) {
+            result.push(left[i]);
+            i++;
+        } else {
+            result.push(right[j]);
+            j++;
+        }
+    }
+
+    // Add remaining elements
+    while (i < left.length) {
+        result.push(left[i]);
+        i++;
+    }
+
+    while (j < right.length) {
+        result.push(right[j]);
+        j++;
+    }
+
+    return result;
+}
+
+// Example
+let array2 = [8, 3, 5, 1, 9, 2, 6];
+
+console.log(mergeSort(array2));
