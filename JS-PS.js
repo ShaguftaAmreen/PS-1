@@ -373,4 +373,20 @@ function merge(left, right) {
 // Example
 let array2 = [8, 3, 5, 1, 9, 2, 6];
 
-console.log(mergeSort(array2));
+console.log(mergeSort(array2)); 
+
+/////////////////////////////////
+
+
+function checkAnagram(str1, str2) {
+  let s1 = str1.toLowerCase().split("").sort().join("");
+  let s2 = str2.toLowerCase().split("").sort().join("");
+
+  if (s1 === s2) {
+    console.log("Anagram");
+  } else {
+    console.log("Not Anagram");
+  }
+}
+
+checkAnagram("listen", "silent");
