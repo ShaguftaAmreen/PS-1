@@ -377,7 +377,6 @@ console.log(mergeSort(array2));
 
 /////////////////////////////////
 
-
 function checkAnagram(str1, str2) {
   let s1 = str1.toLowerCase().split("").sort().join("");
   let s2 = str2.toLowerCase().split("").sort().join("");
@@ -390,3 +389,34 @@ function checkAnagram(str1, str2) {
 }
 
 checkAnagram("listen", "silent");
+
+//////////////////////////////////////
+
+let num1 = 12;
+let num2 = 18;
+
+let hcf = 1;
+
+for (let i = 1; i <= num1 && i <= num2; i++) {
+  if (num1 % i === 0 && num2 % i === 0) {
+    hcf = i;
+  }
+}
+
+console.log("HCF:", hcf);
+
+//////////////////////////////////////
+
+let num11 = 12;
+let num22 = 18;
+
+let lcm = 1;
+
+while (true) {
+  if (lcm % num11 === 0 && lcm % num22 === 0) {
+    break;
+  }
+  lcm++;
+}
+
+console.log("LCM:", lcm);
