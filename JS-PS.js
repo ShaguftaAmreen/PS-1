@@ -419,4 +419,19 @@ while (true) {
   lcm++;
 }
 
-console.log("LCM:", lcm);
+console.log("LCM:", lcm); 
+
+/////////////////////////////////////////
+
+let aarr = [-2, 1, -3, 4, -1, 2, 1, -5, 4];
+
+let maxSum = aarr[0];
+let currentSum = aarr[0];
+
+for (let i = 1; i < aarr.length; i++) {
+    currentSum = Math.max(aarr[i], currentSum + aarr[i]);
+
+    maxSum = Math.max(maxSum, currentSum);
+}
+
+console.log("Maximum Sum:", maxSum);
