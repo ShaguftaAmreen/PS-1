@@ -435,3 +435,49 @@ for (let i = 1; i < aarr.length; i++) {
 }
 
 console.log("Maximum Sum:", maxSum);
+
+///////////////////////////////////////////
+
+
+let newArr = [12, 11, 13, 5, 6, 7];
+
+function heapify(newArr, n, i) {
+    let largest = i;
+
+    let left = 2 * i + 1;
+    let right = 2 * i + 2;
+
+    if (left < n && newArr[left] > newArr[largest]) {
+        largest = left;
+    }
+
+    if (right < n && newArr[right] > newArr[largest]) {
+        largest = right;
+    }
+
+    if (largest !== i) {
+        [newArr[i], newArr[largest]] = [newArr[largest], newArr[i]];
+
+        heapify(newArr, n, largest);
+    }
+}
+
+function heapSort(newArr) {
+    let n = newArr.length;
+
+    // Build Max Heap
+    for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
+        heapify(newArr, n, i);
+    }
+
+    // Sorting
+    for (let i = n - 1; i > 0; i--) {
+        [newArr[0], newArr[i]] = [newArr[i], newArr[0]];
+
+        heapify(newArr, i, 0);
+    }
+
+    return newArr;
+}
+
+console.log(heapSort(newArr));
